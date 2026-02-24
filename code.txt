@@ -1,0 +1,67 @@
+#include <opencv2/opencv.hpp>
+#include <iostream>
+#include <vector>
+#include <cmath>
+
+using namespace cv;
+using namespace std;
+
+// 計算兩個鄰域之間的距離 (SSD)
+double calculate_ssd(const Mat& neighbor, const Mat& sample_patch, const Mat& mask) {
+    double ssd = 0;
+    for (int i = 0; i < neighbor.rows; i++) {
+        for (int j = 0; j < neighbor.cols; j++) {
+            if (mask.at<uchar>(i, j) > 0) { // 只計算已知像素
+                Vec3b p1 = neighbor.at<Vec3b>(i, j);
+                Vec3b p2 = sample_patch.at<Vec3b>(i, j);
+                ssd += pow(p1[0] - p2[0], 2) + pow(p1[1] - p2[1], 2) + pow(p1[2] - p2[2], 2);
+            }
+        }
+    }
+    return ssd;
+}
+
+int main() {
+    Mat sample = imread("../test_img/texture4.jpg"); // 來源紋理
+    int winSize = 11; // 鄰域視窗大小 (必須為奇數)
+    int halfWin = winSize / 2;
+    int result_w = 200, result_h = 200;
+    // 初始化結果圖(預設200x200)
+    Mat result = Mat::zeros(result_w, result_h, CV_8UC3);
+    Mat filled_mask = Mat::zeros(result_w, result_h, CV_8U);
+
+    // 1. 隨機初始化：先從樣本中切一個 3x3 區塊放到結果圖中心
+    Rect seedRect(sample.cols / 2, sample.rows / 2, 3, 3);
+    sample(seedRect).copyTo(result(Rect(100, 100, 3, 3)));
+    filled_mask(Rect(100, 100, 3, 3)).setTo(255);
+
+    // 2. 遍歷生長
+    for (int y = halfWin; y < result.rows - halfWin; y++) {
+        for (int x = halfWin; x < result.cols - halfWin; x++) {
+            if (filled_mask.at<uchar>(y, x) > 0) continue;
+            // 取得目前的鄰域
+            Mat neighbor = result(Rect(x - halfWin, y - halfWin, winSize, winSize));
+            Mat current_mask = filled_mask(Rect(x - halfWin, y - halfWin, winSize, winSize));
+            // 在樣本中搜尋最相似的像素
+            double min_ssd = 1e10;
+            Vec3b best_pixel = Vec3b(0, 0, 0);
+            // sample圖片越小，此處的速度越快
+            for (int sy = halfWin; sy < sample.rows - halfWin; sy += 2) {
+                for (int sx = halfWin; sx < sample.cols - halfWin; sx += 2) {
+                    Mat sample_patch = sample(Rect(sx - halfWin, sy - halfWin, winSize, winSize));
+                    double ssd = calculate_ssd(neighbor, sample_patch, current_mask);
+                    if (ssd < min_ssd) {
+                        min_ssd = ssd;
+                        best_pixel = sample.at<Vec3b>(sy, sx);
+                    }
+                }
+            }
+            result.at<Vec3b>(y, x) = best_pixel;
+            filled_mask.at<uchar>(y, x) = 255;
+        }
+    }
+
+    imshow("finished", result);
+    waitKey(0);
+    return 0;
+}

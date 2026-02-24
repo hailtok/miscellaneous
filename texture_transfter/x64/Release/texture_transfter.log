@@ -1,0 +1,22 @@
+﻿  texture_transfter.cpp
+G:\opencv\opencv\build\include\opencv2\core.hpp(1,1): warning C4819: 檔案含有無法在目前字碼頁 (950) 中表示的字元。請以 Unicode 格式儲存檔案以防止資料遺失
+  (編譯來源檔案 'texture_transfter.cpp')
+  
+G:\opencv\opencv\build\include\opencv2\core.hpp(1,1): warning C4819: 檔案含有無法在目前字碼頁 (950) 中表示的字元。請以 Unicode 格式儲存檔案以防止資料遺失
+  (編譯來源檔案 'texture_transfter.cpp')
+  
+G:\opencv\opencv\build\include\opencv2\core.hpp(1,1): warning C4819: 檔案含有無法在目前字碼頁 (950) 中表示的字元。請以 Unicode 格式儲存檔案以防止資料遺失
+  (編譯來源檔案 'texture_transfter.cpp')
+  
+G:\opencv\opencv\build\include\opencv2\calib3d.hpp(678,1): warning C4819: 檔案含有無法在目前字碼頁 (950) 中表示的字元。請以 Unicode 格式儲存檔案以防止資料遺失
+  (編譯來源檔案 'texture_transfter.cpp')
+  
+G:\opencv\opencv\build\include\opencv2\imgcodecs.hpp(1,1): warning C4819: 檔案含有無法在目前字碼頁 (950) 中表示的字元。請以 Unicode 格式儲存檔案以防止資料遺失
+  (編譯來源檔案 'texture_transfter.cpp')
+  
+  正在產生程式碼
+  4 of 74 functions ( 5.4%) were compiled, the rest were copied from previous compilation.
+    0 functions were new in current compilation
+    0 functions had inline decision re-evaluated but remain unchanged
+  已完成程式碼產生
+  texture_transfter.vcxproj -> C:\Users\hamber999\source\repos\texture_transfter\x64\Release\texture_transfter.exe
